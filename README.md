@@ -1,5 +1,7 @@
 # ContaHub
 
+![ContaHub](docs/hero.png)
+
 **Automatización contable conectada a ARCA/AFIP.** Plataforma SaaS multi-tenant que
 le permite a un estudio contable gestionar la situación fiscal de toda su cartera de
 clientes desde un solo panel, con un portal de marca propia donde cada cliente ve su
@@ -40,6 +42,16 @@ ContaHub se conecta a ARCA/AFIP y sincroniza, por cada cliente:
 
 El trabajo repetitivo lo hace la plataforma: el estudio suma clientes sin sumar horas.
 
+## El producto
+
+**Panel del estudio** — toda la cartera en una pantalla: estado de pago, facturación
+acumulada de 12 meses, porcentaje del límite de monotributo, alertas y última
+sincronización de cada cliente.
+
+![Panel del estudio](docs/panel-admin.png)
+
+<sub>Captura del panel con los datos de los clientes anonimizados.</sub>
+
 ---
 
 ## Arquitectura
@@ -68,6 +80,8 @@ conectados por un canal de sincronización propio:
   estudio, alimentada por un mecanismo de *push* que mantiene la información sincronizada.
 - **Notificaciones** — alertas web push antes de cada vencimiento.
 
+![Arquitectura](docs/arquitectura.png)
+
 ## Stack
 
 | Capa | Tecnologías |
@@ -92,6 +106,8 @@ requisito de diseño, no un agregado:
 - Autenticación con JWT y hashing de contraseñas con bcrypt.
 - Aislamiento multi-tenant: cada estudio y cada cliente solo accede a sus propios datos.
 - Rotación de la clave de cifrado soportada como procedimiento operativo.
+
+![Seguridad](docs/seguridad.png)
 
 ---
 
